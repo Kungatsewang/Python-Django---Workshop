@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Latest News</h2>
+    {% if articles %}
+        <div class="row">
+            {% for article in articles %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        {% if article.image %}
+                            <img src="{{ article.image.url }}" class="card-img-top" alt="{{ article.title }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ article.title }}</h5>
+                            <p class="card-text">{{ article.summary|truncatechars:150 }}</p>
+                            <p class="text-muted">By {{ article.author.username }} | {{ article.published_at|date:"F j, Y" }}</p>
+                            <a href="{% url 'article_detail' article.slug %}" class="btn btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No news available.</p>
+    {% endif %}
+</div>
+{% endblock %}

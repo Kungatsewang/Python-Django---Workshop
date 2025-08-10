@@ -1,0 +1,38 @@
+HTTP Status Code
+The HTTP status code is a three-digit number that indicates the result of a request. The first digit
+200 - OK - The request was successful. The response body contains the requested and desired data.
+201 - Created - The request was successful and a new resource was created.
+202 - Accepted - The request was accepted for processing, but the processing has not been completed.
+204 - No Content - The request was successful, but there is no content to return response.
+301 - Moved Permanently - Reource has been permanently moved to new url
+302 - Found/temporary redirect - redirects (example login)
+400 - bad request - Client sent invalid or incomplete data
+401 - Unauthorized - authentication needed
+403 - Forbidden - Authenticated but not allowed to access resources
+404 - Not Found - Request resources doesnot exists
+405 - method not allowed - in api endpoint given method (POST, GET, etc) is not allowed
+500 - internal server error - soemthing went wrong in server
+503 - Service inavailable - server is temporarily overloaded or under maintainance
+
+
+
+HTTP Methods
+GET - Retreive data
+POST - Create new response
+PUT - update/replace data
+PATCH - Partially update
+DELETE - delete resources
+
+common errors in development
+403 - Authenticated user doesnot have permission
+404 - wrong url
+405 - using GET when only POST is allowed
+500 - code error
+
+
+
+
+common error in django
+TemplateDoesNotExist : home.html
+django.core.exceptions.ImproperlyConfigured:... ---> check setting.py
+403 - 

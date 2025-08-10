@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} - College News Portal{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h1>{{ article.title }}</h1>
+    <p class="text-muted">
+        By {{ article.author.username }} | {{ article.published_at|date:"F d, Y" }}
+        | Category: <a href="{% url 'article_list' %}?category={{ article.category.id }}">{{ article.category.name }}</a>
+    </p>
+    {% if article.image %}
+        <img src="{{ article.image.url }}" class="img-fluid mb-3" alt="{{ article.title }}">
+    {% endif %}
+    <p>{{ article.summary }}</p>
+    <div>{{ article.content|safe }}</div>
+    <h3>Tags</h3>
+    <ul class="list-inline">
+        {% for tag in article.tags.all %}
+            <li class="list-inline-item"><span class="badge bg-secondary">{{ tag.tagname }}</span></li>
+        {% endfor %}
+    </ul>
+    <h3>Likes and Reactions</h3>
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'like_article' article.slug %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-primary">
+                {% if user in article.likes.all %}
+                    Unlike ({{ article.likes.count }})
+                {% else %}
+                    Like ({{ article.likes.count }})
+                {% endif %}
+            </button>
+        </form>
+        {% for reaction_type, display in article.reaction_choices %}
+            <form method="post" action="{% url 'react_article' article.slug %}" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="reaction_type" value="{{ reaction_type }}">
+                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                    {{ display }} ({{ article.reactions.filter(reaction_type=reaction_type).count }})
+                </button>
+            </form>
+        {% endfor %}
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> to like or react.</p>
+    {% endif %}
+    <h3>Comments</h3>
+    {% for comment in comments %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <p>{{ comment.content }}</p>
+                <p class="text-muted">By {{ comment.user.username }} on {{ comment.created_at|date:"F d, Y" }}</p>
+            </div>
+        </div>
+    {% empty %}
+        <p>No comments yet.</p>
+    {% endfor %}
+    {% if user.is_authenticated %}
+        <h3>Add a Comment</h3>
+        <form method="post" action="{% url 'article_detail' article.slug %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <textarea class="form-control" name="content" rows="4" placeholder="Write your comment..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Comment</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> to add a comment.</p>
+    {% endif %}
+</div>
+{% endblock %}{% extends "base.html" %}
+{% block title %}{{ article.title }} - College News Portal{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h1>{{ article.title }}</h1>
+    <p class="text-muted">
+        By {{ article.author.username }} | {{ article.published_at|date:"F d, Y" }}
+        | Category: <a href="{% url 'article_list' %}?category={{ article.category.id }}">{{ article.category.name }}</a>
+    </p>
+    {% if article.image %}
+        <img src="{{ article.image.url }}" class="img-fluid mb-3" alt="{{ article.title }}">
+    {% endif %}
+    <p>{{ article.summary }}</p>
+    <div>{{ article.content|safe }}</div>
+    <h3>Tags</h3>
+    <ul class="list-inline">
+        {% for tag in article.tags.all %}
+            <li class="list-inline-item"><span class="badge bg-secondary">{{ tag.tagname }}</span></li>
+        {% endfor %}
+    </ul>
+    <h3>Likes and Reactions</h3>
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'like_article' article.slug %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-primary">
+                {% if user in article.likes.all %}
+                    Unlike ({{ article.likes.count }})
+                {% else %}
+                    Like ({{ article.likes.count }})
+                {% endif %}
+            </button>
+        </form>
+        {% for reaction_type, display in article.reaction_choices %}
+            <form method="post" action="{% url 'react_article' article.slug %}" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="reaction_type" value="{{ reaction_type }}">
+                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                    {{ display }} ({{ article.reactions.filter(reaction_type=reaction_type).count }})
+                </button>
+            </form>
+        {% endfor %}
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> to like or react.</p>
+    {% endif %}
+    <h3>Comments</h3>
+    {% for comment in comments %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <p>{{ comment.content }}</p>
+                <p class="text-muted">By {{ comment.user.username }} on {{ comment.created_at|date:"F d, Y" }}</p>
+            </div>
+        </div>
+    {% empty %}
+        <p>No comments yet.</p>
+    {% endfor %}
+    {% if user.is_authenticated %}
+        <h3>Add a Comment</h3>
+        <form method="post" action="{% url 'article_detail' article.slug %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <textarea class="form-control" name="content" rows="4" placeholder="Write your comment..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Comment</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> to add a comment.</p>
+    {% endif %}
+</div>
+{% endblock %}
